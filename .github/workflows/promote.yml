@@ -1,0 +1,46 @@
+# Passage of the client's demo to production, once he signs: Actions → Passer en
+# prod → Run workflow, choose the tag of the release (e.g. v0.2.0) in "Use
+# workflow from", the name of the demo (as at its creation, e.g. Cyclo Simon)
+# and the production's APP_SLUG typed again.
+# 1. deploy: a fresh production of the release (its own passwords).
+# 2. promote: the demo's database and files replace it, demo data removed.
+# Once only: a production already promoted is refused. Each job waits for the
+# approval of the reviewer of the environment production.
+# Settings: those of Deploy for production, plus the repository variable
+# DEMO_DEPLOY_HOST (the demo's server). Keep the version in step with
+# suitecrm-devkit in composer.json.
+name: Passer en prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: Nom de la démo (comme à sa création, ex. Cyclo Simon)
+        type: string
+        required: true
+      confirm:
+        description: Confirmation, le nom de la prod (APP_SLUG de production)
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    # A release only: its image exists, its files are those of the tag.
+    if: github.ref_type == 'tag'
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.33.0
+    with:
+      environment: production
+      version: ${{ github.ref_name }}
+    secrets: inherit
+
+  promote:
+    needs: deploy
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/promote.yml@v0.33.0
+    with:
+      demo: ${{ inputs.demo }}
+      confirm: ${{ inputs.confirm }}
+    secrets: inherit
