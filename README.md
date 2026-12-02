@@ -32,9 +32,29 @@ Le dépôt ne contient que ce qui est propre au client : son nom (`.env`), ses e
    `docs/reglages-github.md` du devkit), puis :
    - environnement **`production`**, avec **Required reviewers**, et ses variables
      `APP_SLUG` (`<client>`), `APP_HOST` (`<client>.<domaine>`), `DEPLOY_HOST`,
-     `DEPLOY_USER` (`deploy`), `DEPLOY_KNOWN_HOSTS` : le serveur de la prod ;
+     `DEPLOY_USER` (`deploy`) : le serveur de la prod ;
+   - variables de dépôt **`DEMO_DEPLOY_HOST`** (le serveur de la démo) et
+     **`DEPLOY_KNOWN_HOSTS`** (les empreintes des deux serveurs, celui de la démo et celui
+     de la prod) ;
    - secret **`DEPLOY_SSH_KEY`** : une clé propre au dépôt, dont la partie publique est
-     dans `/home/deploy/.ssh/authorized_keys` du serveur (option `restrict`).
+     dans `/home/deploy/.ssh/authorized_keys` des deux serveurs (option `restrict`).
+
+## Passer la démo en prod
+
+Quand le client signe : **Actions › Passer en prod › Run workflow**, le tag de la dernière
+release dans « Use workflow from », le nom de la démo (comme à sa création, ex. `Cyclo
+Simon`) et, pour confirmer, le nom de la prod (`<client>`). Deux approbations : le
+déploiement d'une prod neuve, puis le passage de la démo.
+
+Ce que le prospect a saisi dans sa démo devient la prod : ses fiches, les comptes du
+commercial et du prospect, le logo, les extensions installées. Les données de démo sont
+retirées, et `admin` reprend le mot de passe de la prod (à usage unique). **Une seule
+fois** : une prod déjà passée en prod est refusée, pour ne jamais écraser les saisies du
+client. Ensuite :
+
+1. régler le serveur d'envoi des e-mails du client (Administration › Paramètres des
+   e-mails) : celui de la démo n'existe pas en prod ;
+2. supprimer la démo quand le client est content (workflow « Supprimer une démo » du core).
 
 ## En local
 
