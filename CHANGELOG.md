@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.2.0...v0.2.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* use suitecrm-devkit 0.33.1 (extensions kept when promoting) ([#5](https://github.com/david-grosskost/suitecrm-client-template/issues/5)) ([aa55fda](https://github.com/david-grosskost/suitecrm-client-template/commit/aa55fda0f97d277ccd0b58463bc55f15719b6b66))
+
 ## [0.2.0](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.1.0...v0.2.0) (2026-12-02)
 
 
