@@ -1,0 +1,18 @@
+# Release: release pull request (release-please), then the client's image on
+# GHCR. Never deployed on its own: the production of a client is deployed by
+# hand (Deploy), after the approval of its reviewer.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: write
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/release.yml@v0.32.0
+    secrets: inherit

@@ -1,0 +1,78 @@
+{
+    "name": "david-grosskost/suitecrm-client-template",
+    "description": "SuiteCRM of a client: the image of suitecrm-core, with the client's extensions.",
+    "type": "project",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-devkit",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-upstream-fixes",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-french-company-fields",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-french-company-validation",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-opportunity-reminders",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-french-currency-format",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-french-locale",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-login-background",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-pwa",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/david-grosskost/suitecrm-ext-custom-theme",
+            "no-api": true
+        }
+    ],
+    "require": {
+        "composer/semver": "^3.4"
+    },
+    "require-dev": {
+        "david-grosskost/suitecrm-devkit": "^0.32"
+    },
+    "extra": {
+        "suitecrm": {
+            "required-extensions": []
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.27"
+        },
+        "preferred-install": {
+            "david-grosskost/*": "source"
+        },
+        "sort-packages": true
+    }
+}

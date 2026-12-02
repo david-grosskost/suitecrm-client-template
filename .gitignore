@@ -1,0 +1,15 @@
+# Local environment (secrets, per machine)
+.env.local
+
+# Instance data, on a server (compose files of the devkit, instance/)
+/data/
+
+# Composer dependencies
+/vendor/
+
+# Project tools (make git@hooks)
+/.tools/
+
+# IDE
+.idea/
+.vscode/

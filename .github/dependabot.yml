@@ -1,0 +1,33 @@
+# Opens a pull request when a newer version is released, every week. Prefixes
+# follow Conventional Commits (the pull request title becomes the commit on
+# main, read by release-please): fix(deps) for what ends up in the client's
+# image, so that the update is released, then deployed by hand.
+# - the image of suitecrm-core (.docker/Dockerfile, FROM line): SuiteCRM, its
+#   configuration and the core's extensions;
+# - the client's extensions (composer.json): a fixed extension reaches every
+#   client that uses it, one pull request each.
+# suitecrm-devkit is left out: its version moves in composer.json and in the
+# workflows together, by hand (see the workflows' comments).
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /.docker
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: fix
+      include: scope
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: david-grosskost/suitecrm-devkit
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: fix
+      prefix-development: build
+      include: scope
