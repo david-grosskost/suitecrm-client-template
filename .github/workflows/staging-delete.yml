@@ -15,7 +15,7 @@ jobs:
   delete:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.34.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.35.0
     with:
       environment: staging
       confirm: ${{ inputs.confirm }}

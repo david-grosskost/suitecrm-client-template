@@ -28,7 +28,7 @@ jobs:
   deploy:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.34.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.35.0
     with:
       environment: staging
       # A tag: its version; a branch: the latest release.
@@ -40,7 +40,7 @@ jobs:
     if: inputs.refresh
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/staging-refresh.yml@v0.34.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/staging-refresh.yml@v0.35.0
     with:
       staging_slug: ${{ needs.deploy.outputs.app_slug }}
       staging_host: ${{ needs.deploy.outputs.deploy_host }}
@@ -55,7 +55,7 @@ jobs:
       always() && inputs.extensions != '' && needs.deploy.result == 'success'
       && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/extensions.yml@v0.34.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/extensions.yml@v0.35.0
     with:
       environment: staging
       extensions: ${{ inputs.extensions }}

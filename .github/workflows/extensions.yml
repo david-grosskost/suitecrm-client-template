@@ -21,7 +21,7 @@ on:
 jobs:
   extensions:
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/extensions.yml@v0.34.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/extensions.yml@v0.35.0
     with:
       environment: ${{ inputs.environment }}
       extensions: ${{ inputs.extensions }}
