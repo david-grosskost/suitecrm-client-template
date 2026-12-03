@@ -56,6 +56,33 @@ client. Ensuite :
    e-mails) : celui de la démo n'existe pas en prod ;
 2. supprimer la démo quand le client est content (workflow « Supprimer une démo » du core).
 
+## Staging et lots d'extensions
+
+Le staging (`staging-<client>`) est une copie de la prod du client, avec ses vraies données,
+pour essayer une version et de nouvelles extensions avant de les livrer. Aucun e-mail n'en
+part (tout reste dans son Mailpit) ; il se supprime à tout moment.
+
+- **Actions › Staging › Run workflow** : « Use workflow from » le tag de la version à
+  essayer (ou `main` pour la dernière release), recopier ou non les données de la prod (la
+  copie attend l'approbation du relecteur de la prod), et les extensions du lot à essayer.
+- **Actions › Supprimer le staging** : taper son nom pour confirmer.
+
+**Livrer un lot** :
+
+1. une pull request ajoute les extensions du lot au `composer.json`
+   (`feat: lot 1, …` : release-please en fait une version et son changelog) ;
+2. après la release, **Staging** avec cette version et les extensions du lot ; recette ;
+3. **Deploy** en `production` avec la même version, puis **Installer des extensions**
+   (environnement `production`, approbation) avec le même lot.
+
+Réglages : l'environnement GitHub **`staging`** (`APP_SLUG` = `staging-<client>`,
+`APP_HOST`, `DEPLOY_HOST` : son serveur, qui peut ne pas être celui de la prod) ; la clé
+`DEPLOY_SSH_KEY` ouvre aussi ce serveur, et `DEPLOY_KNOWN_HOSTS` le connaît.
+
+**Adresses** : chaque déploiement fait pointer l'adresse de l'instance vers son serveur
+(API OVH, secrets `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` du
+dépôt) ; la suppression du staging retire les siennes.
+
 ## En local
 
 ```bash
