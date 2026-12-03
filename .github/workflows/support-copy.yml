@@ -1,0 +1,27 @@
+# Copy of the client's production for the support: reproduce a problem on a
+# developer's computer, with its real data, without access to the server nor
+# waiting for anyone (docs/workflows.md of the devkit, « Support d'un
+# client »). Not run by hand: make app@install DATA=prod runs it with the
+# public key of the computer, then downloads and installs the copy;
+# make app@uninstall removes it once the problem is understood.
+# Settings: the GitHub environment support (same variables as production,
+# no reviewer). Keep the version in step with suitecrm-devkit in
+# composer.json.
+name: Copie pour le support
+
+on:
+  workflow_dispatch:
+    inputs:
+      recipient:
+        description: Clé publique de l'ordinateur, age1… (envoyée par make app@install DATA=prod)
+        type: string
+        required: true
+
+jobs:
+  copy:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy.yml@v0.35.0
+    with:
+      recipient: ${{ inputs.recipient }}
+    secrets: inherit
