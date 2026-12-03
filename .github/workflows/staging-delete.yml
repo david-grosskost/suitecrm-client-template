@@ -1,0 +1,22 @@
+# Deletes the staging of the client, its data and addresses included
+# (environment staging). Actions → Supprimer le staging → Run workflow, and
+# type its name (APP_SLUG of the environment staging, staging-<client>).
+name: Supprimer le staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirmation, le nom du staging (staging-<client>)
+        type: string
+        required: true
+
+jobs:
+  delete:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.34.0
+    with:
+      environment: staging
+      confirm: ${{ inputs.confirm }}
+    secrets: inherit

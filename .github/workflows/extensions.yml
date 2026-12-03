@@ -1,0 +1,28 @@
+# Installs extensions in the production (or the staging) of the client: the
+# last step of the delivery of a lot, once its version is deployed
+# (docs/workflows.md of the devkit, « Livrer un lot d'extensions »).
+# Actions → Installer des extensions → Run workflow. In production, waits
+# for the approval of its reviewer.
+name: Installer des extensions
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Où installer
+        type: choice
+        options: [production, staging]
+        default: production
+      extensions:
+        description: Extensions à installer, séparées par des espaces (ex. pwa login-background)
+        type: string
+        required: true
+
+jobs:
+  extensions:
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/extensions.yml@v0.34.0
+    with:
+      environment: ${{ inputs.environment }}
+      extensions: ${{ inputs.extensions }}
+    secrets: inherit
