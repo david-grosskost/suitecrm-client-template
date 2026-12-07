@@ -21,5 +21,16 @@ RUN php -d phar.readonly=0 /build/extensions-catalog.php "$(cat /build/suitecrm-
 # The core image, its catalogue of extensions merged with the client's: a
 # version of the client replaces the core's, the others stay.
 FROM core AS base
+
+# Debian security updates published since the core image was built: a client
+# release does not wait for a new core version to get them. The release build
+# sets SECURITY_REFRESH to a new value each time (suitecrm-devkit release.yml),
+# so this layer is never reused from the cache.
+ARG SECURITY_REFRESH=
+RUN echo "Mises à jour de sécurité : ${SECURITY_REFRESH:-cache local}" \
+ && apt-get update \
+ && apt-get upgrade -y \
+ && rm -rf /var/lib/apt/lists/*
+
 COPY --from=vendor /app/catalog/ /tmp/client-catalog/
 RUN php /usr/local/share/suitecrm/build/catalog-merge.php /tmp/client-catalog
