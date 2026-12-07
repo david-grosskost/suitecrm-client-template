@@ -23,11 +23,13 @@ Le dépôt ne contient que ce qui est propre au client : son nom (`.env`), ses e
 1. Sur GitHub, **Use this template › Create a new repository**, nommé
    `suitecrm-client-<client>` (ex. `suitecrm-client-cyclo-simon`), avec le même nom
    que sa démo sans `demo-`.
-2. Dans le nouveau dépôt :
-   - `.env` : `APP_SLUG=<client>` et `APP_IMAGE=ghcr.io/david-grosskost/suitecrm-client-<client>` ;
-   - `composer.json` : `"name": "david-grosskost/suitecrm-client-<client>"`, et dans
-     `require` les extensions du client (`"david-grosskost/suitecrm-ext-pwa": "^0.1"`…) ;
-   - `make composer@update`, qui écrit `composer.lock` (à versionner).
+2. Dans le nouveau dépôt, sur une branche :
+   - `make client@init CLIENT="<Nom du client>" ABOUT="<son activité>"` : `.env`, nom du
+     paquet, titre du `README.md`, et l'historique du modèle laissé derrière (le client
+     commence en 0.1.0) ;
+   - dans `composer.json`, `require` : les extensions du client
+     (`"david-grosskost/suitecrm-ext-pwa": "^0.1"`…) ;
+   - `make composer@update`, qui écrit `composer.lock` (à versionner), puis une pull request.
 3. Réglages GitHub : ceux de tout dépôt (règles, fusion en squash, `RELEASE_TOKEN` : voir
    `docs/reglages-github.md` du devkit), puis :
    - environnement **`production`**, avec **Required reviewers**, et ses variables
