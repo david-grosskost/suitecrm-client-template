@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* apply the Debian security updates in the client image ([#10](https://github.com/david-grosskost/suitecrm-client-template/issues/10)) ([6151dff](https://github.com/david-grosskost/suitecrm-client-template/commit/6151dfffb546e3886fae36dcfbbb228b84f2d94d))
+
 ## [0.3.0](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.2.1...v0.3.0) (2026-12-03)
 
 
