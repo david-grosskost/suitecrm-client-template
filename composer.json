@@ -59,7 +59,7 @@
         "composer/semver": "^3.4"
     },
     "require-dev": {
-        "david-grosskost/suitecrm-devkit": "^0.35"
+        "david-grosskost/suitecrm-devkit": "^0.36"
     },
     "extra": {
         "suitecrm": {

@@ -21,7 +21,7 @@ jobs:
   copy:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy.yml@v0.35.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy.yml@v0.36.0
     with:
       recipient: ${{ inputs.recipient }}
     secrets: inherit
