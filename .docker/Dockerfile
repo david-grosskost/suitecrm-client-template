@@ -4,7 +4,7 @@
 # French configuration, the scripts, the extensions of the core — comes from
 # the core image; Dependabot proposes its new versions (FROM line below).
 
-FROM ghcr.io/david-grosskost/suitecrm-core:0.31.0 AS core
+FROM ghcr.io/david-grosskost/suitecrm-core:0.31.2 AS core
 
 # The client's extensions (Composer type suitecrm-extension of composer.json),
 # checked and built into Module Loader packages by the core's own tool, against
