@@ -54,8 +54,13 @@ retirées, et `admin` reprend le mot de passe de la prod (à usage unique). **Un
 fois** : une prod déjà passée en prod est refusée, pour ne jamais écraser les saisies du
 client. Ensuite :
 
-1. régler le serveur d'envoi des e-mails du client (Administration › Paramètres des
-   e-mails) : celui de la démo n'existe pas en prod ;
+1. régler le serveur d'envoi des e-mails du client (celui de la démo n'existe pas en
+   prod) dans l'environnement GitHub `production` : variables `SMTP_HOST`, `SMTP_PORT`
+   (587 par défaut), `SMTP_SECURITY` (`tls` par défaut, `ssl` ou `none`), `SMTP_USER`,
+   `SMTP_FROM_ADDRESS`, `SMTP_FROM_NAME` et secret `SMTP_PASSWORD`, puis redéployer la
+   prod (**Deploy**) : SuiteCRM les applique à chaque démarrage (image du core 0.33.0 ou
+   plus, ligne `FROM` de `.docker/Dockerfile`). Sans `SMTP_HOST`, le régler dans SuiteCRM
+   (Administration › Paramètres des e-mails) ;
 2. supprimer la démo quand le client est content (workflow « Supprimer une démo » du core).
 
 ## Staging et lots d'extensions
