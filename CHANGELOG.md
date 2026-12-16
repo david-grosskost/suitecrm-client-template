@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.2...v0.4.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-devkit to 0.39 ([#19](https://github.com/david-grosskost/suitecrm-client-template/issues/19)) ([6db9743](https://github.com/david-grosskost/suitecrm-client-template/commit/6db9743368541eb7adb8613eb46f50a0fd143510))
+
 ## [0.4.2](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.1...v0.4.2) (2026-12-16)
 
 
