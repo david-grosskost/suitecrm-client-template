@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.3.1...v0.4.0) (2026-12-16)
+
+
+### Features
+
+* suitecrm-devkit 0.38 and a weekly scan of the image ([#14](https://github.com/david-grosskost/suitecrm-client-template/issues/14)) ([dfca30d](https://github.com/david-grosskost/suitecrm-client-template/commit/dfca30d7079c1814ca58bf2e70a65177adb94d5c))
+
 ## [0.3.1](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
