@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.1...v0.4.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** bump david-grosskost/suitecrm-core from 0.31.2 to 0.34.0 in /.docker ([#17](https://github.com/david-grosskost/suitecrm-client-template/issues/17)) ([0824eb0](https://github.com/david-grosskost/suitecrm-client-template/commit/0824eb06c37bb9bc4caa582e294c3c8729ab8601))
+
 ## [0.4.1](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.0...v0.4.1) (2026-12-16)
 
 
