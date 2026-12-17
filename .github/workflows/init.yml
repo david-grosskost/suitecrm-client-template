@@ -186,7 +186,7 @@ jobs:
             "- Extensions : ${EXTENSIONS:-aucune}." \
             "- Logo : $([ -f docs/logo.png ] && echo "\`docs/logo.png\`" || echo aucun)." \
             "" \
-            "À relire puis fusionner : la première release (0.1.0) suit.")"
+            "À relire puis fusionner : la première release (1.0.0) suit.")"
           gh pr create --base main --head chore/init \
             --title "chore: initialize the client's repository" --body "$body"
           echo "Pull request ouverte : $(gh pr view chore/init --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"

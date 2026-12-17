@@ -28,7 +28,8 @@ Le **Suite Manager** le fait au passage en prod :
    client (comme pour sa démo), ses extensions (séparées par des espaces, ex.
    `pwa custom-theme`) et, au besoin, l'adresse https de son logo. Le workflow :
    - lance `make client@init` : `.env`, nom du paquet, titre du `README.md`, et
-     l'historique du modèle laissé derrière (le client commence en 0.1.0) ;
+     l'historique du modèle laissé derrière (le client commence en 1.0.0 : sa première
+     version est sa livraison) ;
    - ajoute les extensions à `composer.json` (`david-grosskost/suitecrm-ext-<nom>`, avec
      leur dépôt) et met `composer.lock` à jour pour elles ;
    - garde le logo dans `docs/logo.png` (PNG ou JPEG de 2 Mo au plus, réécrit en PNG) ;
