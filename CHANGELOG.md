@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.3...v0.5.0) (2026-12-17)
+
+
+### Features
+
+* add the "Initialiser le client" workflow, on devkit 0.41 ([#24](https://github.com/david-grosskost/suitecrm-client-template/issues/24)) ([cdfca50](https://github.com/david-grosskost/suitecrm-client-template/commit/cdfca509f32a5be13fa0e676aa0551cdc840b944))
+* start a new client's versions at 1.0.0 ([#25](https://github.com/david-grosskost/suitecrm-client-template/issues/25)) ([a66da8d](https://github.com/david-grosskost/suitecrm-client-template/commit/a66da8d406769fa277f870d95316c47375d77097))
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-devkit to 0.40 ([#22](https://github.com/david-grosskost/suitecrm-client-template/issues/22)) ([b3067dd](https://github.com/david-grosskost/suitecrm-client-template/commit/b3067ddc5e7327ee18e035acdea594cbf868d27f))
+
 ## [0.4.3](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.2...v0.4.3) (2026-12-16)
 
 
