@@ -14,5 +14,5 @@ jobs:
       contents: write
       pull-requests: write
       packages: write
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/release.yml@v0.40.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/release.yml@v0.41.0
     secrets: inherit

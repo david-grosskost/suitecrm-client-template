@@ -6,9 +6,10 @@
 # 2. promote: the demo's database and files replace it, demo data removed.
 # Once only: a production already promoted is refused. Each job waits for the
 # approval of the reviewer of the environment production.
-# Settings: those of Deploy for production, plus the repository variable
-# DEMO_DEPLOY_HOST (the demo's server). Keep the version in step with
-# suitecrm-devkit in composer.json.
+# The demo's server: demo_host and demo_host_key (given by the suite-manager,
+# which knows where each demo lives), else the repository variable
+# DEMO_DEPLOY_HOST. Settings: those of Deploy for production. Keep the version
+# in step with suitecrm-devkit in composer.json.
 name: Passer en prod
 
 on:
@@ -22,6 +23,14 @@ on:
         description: Confirmation, le nom de la prod (APP_SLUG de production)
         type: string
         required: true
+      demo_host:
+        description: Serveur de la démo (vide, la variable DEMO_DEPLOY_HOST)
+        type: string
+        default: ""
+      demo_host_key:
+        description: Sa clé d'hôte SSH, « ssh-ed25519 AAAA… » (avec demo_host)
+        type: string
+        default: ""
 
 jobs:
   deploy:
@@ -29,7 +38,7 @@ jobs:
     if: github.ref_type == 'tag'
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.40.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.41.0
     with:
       environment: production
       version: ${{ github.ref_name }}
@@ -39,8 +48,10 @@ jobs:
     needs: deploy
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/promote.yml@v0.40.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/promote.yml@v0.41.0
     with:
       demo: ${{ inputs.demo }}
       confirm: ${{ inputs.confirm }}
+      demo_host: ${{ inputs.demo_host }}
+      demo_host_key: ${{ inputs.demo_host_key }}
     secrets: inherit
