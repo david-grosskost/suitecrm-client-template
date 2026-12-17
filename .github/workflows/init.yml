@@ -1,0 +1,192 @@
+# Turns a repository just created from suitecrm-client-template into the
+# client's own: Actions → Initialiser le client → Run workflow, once, from main.
+# The suite-manager creates the repository, then launches it.
+# 1. make client@init CLIENT=… (.env, package name, README, history reset),
+#    then the client's extensions in composer.json (suitecrm-ext-<name>, with
+#    its repository) and composer update of those packages;
+# 2. the logo, if given: https only, PNG or JPEG of 2 MB at most, kept as
+#    docs/logo.png;
+# 3. a branch chore/init and its pull request, opened with the token of the
+#    suite-manager's GitHub App so that its CI runs (a pull request opened with
+#    GITHUB_TOKEN starts no workflow).
+# Refused once done (APP_SLUG is no longer client-template). It stays in every
+# client repository, but serves once.
+# Settings: variable SUITE_MANAGER_APP_CLIENT_ID and secret
+# SUITE_MANAGER_APP_PRIVATE_KEY (organization or repository), the App installed
+# on the repository with Contents and Pull requests in read and write.
+name: Initialiser le client
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client, comme pour sa démo (ex. Atelier Test)"
+        type: string
+        required: true
+      extensions:
+        description: "Extensions du client, séparées par des espaces (ex. pwa custom-theme)"
+        type: string
+        default: ""
+      logo_url:
+        description: "Adresse https du logo, PNG ou JPEG de 2 Mo au plus (facultatif)"
+        type: string
+        default: ""
+
+defaults:
+  run:
+    shell: bash
+
+# Docker Hub images through Google's mirror, as in the devkit's workflows.
+env:
+  DOCKER_HUB_MIRROR: mirror.gcr.io/
+
+jobs:
+  init:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Everything is written with the App's token: GITHUB_TOKEN only reads.
+    permissions:
+      contents: read
+    env:
+      CLIENT: ${{ inputs.client }}
+      EXTENSIONS: ${{ inputs.extensions }}
+      LOGO_URL: ${{ inputs.logo_url }}
+    steps:
+      - name: Check the inputs
+        run: |
+          failed=0
+          error () { echo "::error::$*"; failed=1; }
+          { [ -n "$CLIENT" ] && [ "${#CLIENT}" -le 60 ] && [[ $CLIENT != *[[:cntrl:]]* ]]; } \
+            || error "nom du client invalide : « $CLIENT » (60 caractères au plus)"
+          # As in the suite-manager: lower-case letters, digits and dashes,
+          # separated by spaces; 20 at most.
+          read -ra names <<< "$EXTENSIONS"
+          for name in "${names[@]}"; do
+            [[ $name =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || error "nom d'extension invalide : « $name »"
+          done
+          [ "${#names[@]}" -le 20 ] || error "20 extensions au plus"
+          if [ -n "$LOGO_URL" ]; then
+            [[ $LOGO_URL =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[^[:space:]]*)?$ ]] \
+              || error "logo_url : une adresse https://… sans espace"
+          fi
+          [ "$failed" = 0 ] || exit 1
+
+      - name: Get a token of the suite-manager's App
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.SUITE_MANAGER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SUITE_MANAGER_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Refuse a repository already initialized
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          grep -q '^APP_SLUG=client-template$' .env \
+            || { echo "::error::dépôt déjà initialisé (APP_SLUG n'est plus client-template)"; exit 1; }
+          if git ls-remote --exit-code --heads origin chore/init > /dev/null; then
+            echo "::error::la branche chore/init existe déjà : voir sa pull request"; exit 1
+          fi
+
+      # PHP and Composer of GitHub's machine, as in the devkit's workflows.
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          tools: composer
+          extensions: gd
+          coverage: none
+
+      - name: Install the devkit
+        run: composer install --no-interaction --no-progress
+
+      - name: Initialize ${{ inputs.client }}
+        run: make client@init CLIENT="$CLIENT"
+
+      # suitecrm-ext-<name>, from its own repository, as in the existing
+      # clients; the constraint is the one Composer picks (^ the latest).
+      - name: Add the extensions
+        if: inputs.extensions != ''
+        run: |
+          read -ra names <<< "$EXTENSIONS"
+          packages=()
+          for name in "${names[@]}"; do
+            packages+=("david-grosskost/suitecrm-ext-$name")
+          done
+          # shellcheck disable=SC2016 # PHP code, not expanded by the shell
+          php -r '
+            $file = "composer.json";
+            $json = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+            $urls = array_column($json["repositories"] ?? [], "url");
+            foreach (array_slice($argv, 1) as $package) {
+                $url = "https://github.com/" . $package;
+                if (! in_array($url, $urls, true)) {
+                    $json["repositories"][] = ["type" => "vcs", "url" => $url, "no-api" => true];
+                }
+            }
+            file_put_contents($file, json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+          ' "${packages[@]}"
+          composer require --no-update --no-interaction "${packages[@]}"
+          composer update --no-interaction --no-progress "${packages[@]}"
+
+      - name: Download the logo
+        if: inputs.logo_url != ''
+        run: |
+          tmp="$RUNNER_TEMP/logo"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-redirs 3 --max-time 60 --max-filesize 2097152 --output "$tmp" "$LOGO_URL" \
+            || { echo "::error::logo introuvable, pas en https, ou plus de 2 Mo"; exit 1; }
+          size="$(stat -c %s "$tmp")"
+          [ "$size" -le 2097152 ] || { echo "::error::logo de plus de 2 Mo"; exit 1; }
+          # The format by its first bytes, not by the address or the server's word.
+          magic="$(head -c 8 "$tmp" | od -An -tx1 | tr -d ' \n')"
+          case "$magic" in
+            89504e470d0a1a0a) format=png ;;
+            ffd8ff*) format=jpeg ;;
+            *) echo "::error::le logo n'est ni une image PNG ni une image JPEG"; exit 1 ;;
+          esac
+          # Decoded then written again as PNG (GD): a file that is not a whole
+          # image is refused, and nothing but the picture is kept.
+          mkdir -p docs
+          # shellcheck disable=SC2016 # PHP code, not expanded by the shell
+          php -r '
+            [, $source, $format, $target] = $argv;
+            $image = $format === "png" ? @imagecreatefrompng($source) : @imagecreatefromjpeg($source);
+            if ($image === false) { fwrite(STDERR, "::error::logo illisible\n"); exit(1); }
+            imagesavealpha($image, true);
+            exit(imagepng($image, $target, 9) ? 0 : 1);
+          ' "$tmp" "$format" docs/logo.png
+          echo "Logo : $(file -b docs/logo.png)"
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG_BOT: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          bot="${APP_SLUG_BOT}[bot]"
+          id="$(gh api "/users/$bot" --jq .id)"
+          git config user.name "$bot"
+          git config user.email "$id+$bot@users.noreply.github.com"
+          git checkout -b chore/init
+          git add -A
+          git commit -m "chore: initialize the client's repository"
+          git push origin chore/init
+          slug="$(sed -n 's/^APP_SLUG=//p' .env)"
+          body="$(printf '%s\n' \
+            "Initialisation du dépôt de **$CLIENT** (\`$slug\`), par le workflow « Initialiser le client »." \
+            "" \
+            "- \`make client@init\` : \`.env\`, nom du paquet, \`README.md\`, historique du modèle laissé derrière." \
+            "- Extensions : ${EXTENSIONS:-aucune}." \
+            "- Logo : $([ -f docs/logo.png ] && echo "\`docs/logo.png\`" || echo aucun)." \
+            "" \
+            "À relire puis fusionner : la première release (0.1.0) suit.")"
+          gh pr create --base main --head chore/init \
+            --title "chore: initialize the client's repository" --body "$body"
+          echo "Pull request ouverte : $(gh pr view chore/init --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"

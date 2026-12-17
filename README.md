@@ -20,26 +20,41 @@ Le dépôt ne contient que ce qui est propre au client : son nom (`.env`), ses e
 
 ## Créer le dépôt d'un client
 
-1. Sur GitHub, **Use this template › Create a new repository**, nommé
-   `suitecrm-client-<client>` (ex. `suitecrm-client-cyclo-simon`), avec le même nom
-   que sa démo sans `demo-`.
-2. Dans le nouveau dépôt, sur une branche :
-   - `make client@init CLIENT="<Nom du client>" ABOUT="<son activité>"` : `.env`, nom du
-     paquet, titre du `README.md`, et l'historique du modèle laissé derrière (le client
-     commence en 0.1.0) ;
-   - dans `composer.json`, `require` : les extensions du client
-     (`"david-grosskost/suitecrm-ext-pwa": "^0.1"`…) ;
-   - `make composer@update`, qui écrit `composer.lock` (à versionner), puis une pull request.
+Le **Suite Manager** le fait au passage en prod :
+
+1. il crée le dépôt depuis ce modèle, nommé `suitecrm-client-<client>` (ex.
+   `suitecrm-client-cyclo-simon`), avec le même nom que sa démo sans `demo-` ;
+2. il lance **Actions › Initialiser le client** (`init.yml`, depuis `main`) avec le nom du
+   client (comme pour sa démo), ses extensions (séparées par des espaces, ex.
+   `pwa custom-theme`) et, au besoin, l'adresse https de son logo. Le workflow :
+   - lance `make client@init` : `.env`, nom du paquet, titre du `README.md`, et
+     l'historique du modèle laissé derrière (le client commence en 0.1.0) ;
+   - ajoute les extensions à `composer.json` (`david-grosskost/suitecrm-ext-<nom>`, avec
+     leur dépôt) et met `composer.lock` à jour pour elles ;
+   - garde le logo dans `docs/logo.png` (PNG ou JPEG de 2 Mo au plus, réécrit en PNG) ;
+   - ouvre la pull request `chore/init` avec le jeton de la GitHub App du Suite Manager,
+     pour que sa CI se lance. À relire puis fusionner.
+
+   Il refuse de tourner une seconde fois (`APP_SLUG` n'est plus `client-template`) : il
+   reste dans chaque dépôt client mais ne sert qu'une fois. Il lui faut la variable
+   `SUITE_MANAGER_APP_CLIENT_ID` et le secret `SUITE_MANAGER_APP_PRIVATE_KEY`, et l'App
+   installée sur le dépôt (Contents et Pull requests en écriture).
+
+   À la main, sans le Suite Manager : sur une branche, `make client@init CLIENT="<Nom du
+   client>" ABOUT="<son activité>"`, les extensions dans `require` de `composer.json`,
+   `make composer@update`, puis une pull request.
 3. Réglages GitHub : ceux de tout dépôt (règles, fusion en squash, `RELEASE_TOKEN` : voir
    `docs/reglages-github.md` du devkit), puis :
    - environnement **`production`**, avec **Required reviewers**, et ses variables
      `APP_SLUG` (`<client>`), `APP_HOST` (`<client>.<domaine>`), `DEPLOY_HOST`,
      `DEPLOY_USER` (`deploy`) : le serveur de la prod ;
-   - variables de dépôt **`DEMO_DEPLOY_HOST`** (le serveur de la démo) et
+   - variables de dépôt **`DEMO_DEPLOY_HOST`** (le serveur de la démo, quand le Suite
+     Manager ne le donne pas à « Passer en prod » : entrées `demo_host` et `demo_host_key`) et
      **`DEPLOY_KNOWN_HOSTS`** (les empreintes des deux serveurs, celui de la démo et celui
      de la prod) ;
    - secret **`DEPLOY_SSH_KEY`** : une clé propre au dépôt, dont la partie publique est
-     dans `/home/deploy/.ssh/authorized_keys` des deux serveurs (option `restrict`).
+     autorisée sur les serveurs par **Actions › Autoriser une clé** de suitecrm-core
+     (approbation de David).
 
 ## Passer la démo en prod
 
