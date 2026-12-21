@@ -1,0 +1,48 @@
+# Move of the client's production or staging to another server: launched by
+# the Suite Manager (« Modifier l'emplacement sur les serveurs »), which knows
+# the servers, authorizes this repository's key on the new one first and
+# writes DEPLOY_HOST once the move succeeded (this workflow never does).
+# By hand: Actions → Déménager → Run workflow, on main:
+# - environment: production or staging;
+# - confirm: its APP_SLUG typed again;
+# - server_host and server_host_key: the new server and its SSH host key
+#   (« ssh-ed25519 AAAA… »).
+# A production: a cut of a few minutes, approved by the production's
+# reviewer; the old instance stays stopped on the old server (MOVED_TO).
+# A staging: recreated on the new server with a copy of the production.
+# Details: docs/workflows.md of the devkit, « Déménager une instance ».
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Déménager
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Instance à déménager
+        type: choice
+        options: [production, staging]
+        required: true
+      confirm:
+        description: Confirmation, le nom de l'instance (son APP_SLUG)
+        type: string
+        required: true
+      server_host:
+        description: Nouveau serveur (ex. vps-hostinger.david-grosskost.fr)
+        type: string
+        required: true
+      server_host_key:
+        description: Sa clé d'hôte SSH, « ssh-ed25519 AAAA… »
+        type: string
+        required: true
+
+jobs:
+  move:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/move.yml@v0.42.0
+    with:
+      environment: ${{ inputs.environment }}
+      confirm: ${{ inputs.confirm }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
+    secrets: inherit

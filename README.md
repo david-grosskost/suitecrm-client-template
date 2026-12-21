@@ -106,6 +106,16 @@ Réglages : l'environnement GitHub **`staging`** (`APP_SLUG` = `staging-<client>
 (API OVH, secrets `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` du
 dépôt) ; la suppression du staging retire les siennes.
 
+## Changer de serveur
+
+**Actions › Déménager** change le serveur de la prod ou du staging. Le Suite Manager le
+lance (« Modifier l'emplacement sur les serveurs ») : il autorise d'abord la clé du dépôt
+sur le nouveau serveur, puis écrit `DEPLOY_HOST` une fois le déménagement réussi (le
+workflow ne le fait pas). Une prod : coupure de quelques minutes, approbation du relecteur
+de la prod, l'ancienne instance reste arrêtée sur l'ancien serveur. Un staging : recréé
+avec une copie de la prod. Détails : `docs/workflows.md` du devkit, « Déménager une
+instance ».
+
 ## En local
 
 ```bash
