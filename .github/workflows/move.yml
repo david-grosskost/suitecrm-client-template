@@ -39,7 +39,7 @@ jobs:
   move:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/move.yml@v0.42.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/move.yml@v0.44.0
     with:
       environment: ${{ inputs.environment }}
       confirm: ${{ inputs.confirm }}

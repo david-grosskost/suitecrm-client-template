@@ -1,0 +1,35 @@
+# The end of the client on the servers: launched by the Suite Manager
+# (« Retirer un client »), or by hand: Actions → Retirer le client → Run
+# workflow, on main:
+# - confirm: the production's APP_SLUG typed again;
+# - forget_backups: its backups and standby copies go too (checked by default).
+# In order: the staging and its addresses; after the approval of the
+# production's reviewer, the production and its addresses; an old copy left
+# by a move; then the backups (make instance@forget on each server). Each step
+# can run again. The deployment key, this repository and its image are
+# removed apart, by the Suite Manager.
+# Details: docs/workflows.md of the devkit, « Retirer un client ».
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Retirer le client
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirmation, le nom de la prod (son APP_SLUG)
+        type: string
+        required: true
+      forget_backups:
+        description: Supprimer aussi les sauvegardes et les copies de secours
+        type: boolean
+        default: true
+
+jobs:
+  retire:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/retire.yml@v0.44.0
+    with:
+      confirm: ${{ inputs.confirm }}
+      forget_backups: ${{ inputs.forget_backups }}
+    secrets: inherit
