@@ -116,6 +116,15 @@ de la prod, l'ancienne instance reste arrêtée sur l'ancien serveur. Un staging
 avec une copie de la prod. Détails : `docs/workflows.md` du devkit, « Déménager une
 instance ».
 
+## Retirer le client
+
+**Actions › Retirer le client** efface le client des serveurs, à la fin d'un essai ou
+d'un contrat : le staging et ses adresses, puis, après l'approbation du relecteur de la
+prod, la prod et ses adresses, une ancienne copie laissée par un déménagement, et ses
+sauvegardes et copies de secours (case cochée par défaut). Le Suite Manager le lance
+(« Retirer un client »), puis retire la clé de déploiement, le dépôt et son image.
+Détails : `docs/workflows.md` du devkit, « Retirer un client ».
+
 ## En local
 
 ```bash
