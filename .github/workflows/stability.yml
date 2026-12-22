@@ -29,7 +29,21 @@ jobs:
             full) sed -i "s/storageState: SESSION,/storageState: SESSION, channel: 'chromium',/" $c ;;
           esac
           git -C $d diff --stat; git -C $d diff -- tests | grep '^[+-] ' || true
-          sed -i 's/args=(-e "BASE_URL/args=(-e DEBUG=pw:browser -e "BASE_URL/; s/npx playwright test;/npx playwright test -g "liste|Agenda" --repeat-each=60 --global-timeout=1080000;/' $d/.make/scripts/lib.sh
+          cat > $d/tests/regression/loop.spec.ts <<'T'
+          import { test } from '@playwright/test';
+          import { openScreen, watch } from './suitecrm';
+          test.beforeEach(({ page }) => watch(page));
+          const routes = ['accounts', 'contacts', 'opportunities', 'leads'];
+          for (let i = 0; i < 330; i++) {
+            const module = routes[i % 4];
+            test(`boucle ${i} ${module}`, async ({ page }) => {
+              await openScreen(page, `/#/${module}`, page.locator('table.list-view-table').first(), module);
+            });
+          }
+          T
+          sed -i 's/args=(-e "BASE_URL/args=(-e DEBUG=pw:browser -e "BASE_URL/; s/npx playwright test;/npx playwright test loop.spec --global-timeout=1080000;/' $d/.make/scripts/lib.sh
+          grep -n 'loop.spec' $d/.make/scripts/lib.sh
           make test@regression > out.log 2>&1 || true
+          grep -vE 'pw:browser' out.log | tail -4
           echo "BILAN ${{ matrix.v }} ok=$(grep -c '✓.*écrans' out.log) ko=$(grep -c '✘.*écrans' out.log) sigtrap=$(grep -c 'signal=SIGTRAP' out.log)"
           grep '✘' out.log | cut -c1-120 | head; grep -B14 'signal=SIGTRAP' out.log | cut -c1-300 | head -60
