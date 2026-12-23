@@ -28,7 +28,7 @@ jobs:
   retire:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/retire.yml@v0.46.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/retire.yml@v0.48.0
     with:
       confirm: ${{ inputs.confirm }}
       forget_backups: ${{ inputs.forget_backups }}
