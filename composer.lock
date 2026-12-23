@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99552130df5f451d65cf8f83e795e4e3",
+    "content-hash": "35d75161f470314be0954e8a90fe41e9",
     "packages": [
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
                 "shasum": ""
             },
             "require": {
@@ -69,7 +69,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.2"
             },
             "funding": [
                 {
@@ -81,8 +81,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00",
-            "published-time": "2026-10-29T09:14:11+00:00"
+            "time": "2026-12-15T21:34:37+00:00",
+            "published-time": "2026-12-15T21:35:17+00:00"
         }
     ],
     "packages-dev": [
@@ -293,16 +293,16 @@
         },
         {
             "name": "david-grosskost/suitecrm-devkit",
-            "version": "v0.46.0",
+            "version": "v0.48.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "8b0daf0d3bcb6f8b2876d68c493598d836781909"
+                "reference": "375ce017e2508cc90e45829b450158633570734d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/8b0daf0d3bcb6f8b2876d68c493598d836781909",
-                "reference": "8b0daf0d3bcb6f8b2876d68c493598d836781909",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/375ce017e2508cc90e45829b450158633570734d",
+                "reference": "375ce017e2508cc90e45829b450158633570734d",
                 "shasum": ""
             },
             "require": {
@@ -316,7 +316,7 @@
                 "proprietary"
             ],
             "description": "Shared tooling of the SuiteCRM projects: make commands, Git hooks, quality configs, CI workflows.",
-            "time": "2026-12-22T14:06:23+00:00"
+            "time": "2026-12-23T15:06:21+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
