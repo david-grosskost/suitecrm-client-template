@@ -13,4 +13,4 @@ jobs:
 
   # Every extension of the image installed together, through the main screens.
   regression:
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/regression.yml@v0.48.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/regression.yml@test/regression-port-listener
