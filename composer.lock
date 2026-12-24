@@ -293,16 +293,16 @@
         },
         {
             "name": "david-grosskost/suitecrm-devkit",
-            "version": "v0.48.0",
+            "version": "v0.48.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "375ce017e2508cc90e45829b450158633570734d"
+                "reference": "7f56112c1e87e5e958e6e239075038516916c259"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/375ce017e2508cc90e45829b450158633570734d",
-                "reference": "375ce017e2508cc90e45829b450158633570734d",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/7f56112c1e87e5e958e6e239075038516916c259",
+                "reference": "7f56112c1e87e5e958e6e239075038516916c259",
                 "shasum": ""
             },
             "require": {
@@ -316,7 +316,7 @@
                 "proprietary"
             ],
             "description": "Shared tooling of the SuiteCRM projects: make commands, Git hooks, quality configs, CI workflows.",
-            "time": "2026-12-23T15:06:21+00:00"
+            "time": "2026-12-23T20:12:15+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
