@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.3...v0.5.0) (2026-12-24)
+
+
+### Features
+
+* add the "Initialiser le client" workflow, on devkit 0.41 ([#24](https://github.com/david-grosskost/suitecrm-client-template/issues/24)) ([cdfca50](https://github.com/david-grosskost/suitecrm-client-template/commit/cdfca509f32a5be13fa0e676aa0551cdc840b944))
+* add the move workflow and update suitecrm-devkit to 0.42 ([#26](https://github.com/david-grosskost/suitecrm-client-template/issues/26)) ([d8c3e96](https://github.com/david-grosskost/suitecrm-client-template/commit/d8c3e96dd656244e9f1e682ffe6ff48fb509ded6))
+* add the workflow retiring the client, devkit 0.44 ([#27](https://github.com/david-grosskost/suitecrm-client-template/issues/27)) ([c4da001](https://github.com/david-grosskost/suitecrm-client-template/commit/c4da001e892c5841bf96d11492eac1835eba760d))
+* start a new client's versions at 1.0.0 ([#25](https://github.com/david-grosskost/suitecrm-client-template/issues/25)) ([a66da8d](https://github.com/david-grosskost/suitecrm-client-template/commit/a66da8d406769fa277f870d95316c47375d77097))
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-core to 0.35.1 and devkit to 0.48.1 ([#32](https://github.com/david-grosskost/suitecrm-client-template/issues/32)) ([0f4fea9](https://github.com/david-grosskost/suitecrm-client-template/commit/0f4fea9238a90f502c9ec8e29778186fe2a3fb02))
+* **deps:** update suitecrm-devkit to 0.40 ([#22](https://github.com/david-grosskost/suitecrm-client-template/issues/22)) ([b3067dd](https://github.com/david-grosskost/suitecrm-client-template/commit/b3067ddc5e7327ee18e035acdea594cbf868d27f))
+* **deps:** update suitecrm-devkit to 0.48 and core to 0.35 ([#30](https://github.com/david-grosskost/suitecrm-client-template/issues/30)) ([63825f3](https://github.com/david-grosskost/suitecrm-client-template/commit/63825f37def5bc9b81fc98a62e91037e74bbfbc2))
+
 ## [0.4.3](https://github.com/david-grosskost/suitecrm-client-template/compare/v0.4.2...v0.4.3) (2026-12-16)
 
 
