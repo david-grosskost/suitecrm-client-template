@@ -1,7 +1,10 @@
 # SuiteCRM d'un client — modèle
 
 Modèle des dépôts `suitecrm-client-<client>` : la prod SuiteCRM d'un client, née de sa démo
-au passage en prod (étape 3 du cycle de vie d'un projet client).
+au passage en prod.
+
+Ce dépôt fait partie de [la plateforme SuiteCRM](https://github.com/david-grosskost/suite-manager/blob/main/docs/plateforme.md) :
+la page à lire en premier.
 
 Un dépôt client est **léger** :
 
@@ -16,11 +19,13 @@ Un dépôt client est **léger** :
   client : une pull request, une release, puis un déploiement à la main.
 
 Le dépôt ne contient que ce qui est propre au client : son nom (`.env`), ses extensions
-(`composer.json`), et plus tard son code à lui s'il en a.
+(`composer.json`), et son code à lui s'il en a.
 
 ## Créer le dépôt d'un client
 
-Le **Suite Manager** le fait au passage en prod :
+Le **Suite Manager** fait tout au passage en prod, réglages GitHub compris
+([Passer une démo en prod](https://github.com/david-grosskost/suite-manager/blob/main/docs/clients.md#passer-une-démo-en-prod)).
+Le détail, pour le refaire à la main ou comprendre un échec :
 
 1. il crée le dépôt depuis ce modèle, nommé `suitecrm-client-<client>` (ex.
    `suitecrm-client-cyclo-simon`), avec le même nom que sa démo sans `demo-` ;
@@ -44,22 +49,27 @@ Le **Suite Manager** le fait au passage en prod :
    À la main, sans le Suite Manager : sur une branche, `make client@init CLIENT="<Nom du
    client>" ABOUT="<son activité>"`, les extensions dans `require` de `composer.json`,
    `make composer@update`, puis une pull request.
-3. Réglages GitHub : ceux de tout dépôt (règles, fusion en squash, `RELEASE_TOKEN` : voir
-   `docs/reglages-github.md` du devkit), puis :
+3. Réglages GitHub : ceux de tout dépôt (règles, fusion en squash, GitHub App : voir
+   [Réglages GitHub](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/reglages-github.md)), puis :
    - environnement **`production`**, avec **Required reviewers**, et ses variables
      `APP_SLUG` (`<client>`), `APP_HOST` (`<client>.<domaine>`), `DEPLOY_HOST`,
      `DEPLOY_USER` (`deploy`) : le serveur de la prod ;
+   - environnement **`staging`** ([ci-dessous](#staging-et-lots-dextensions)), et
+     environnement **`support`** : les variables de `production`, sans relecteur ;
    - variables de dépôt **`DEMO_DEPLOY_HOST`** (le serveur de la démo, quand le Suite
      Manager ne le donne pas à « Passer en prod » : entrées `demo_host` et `demo_host_key`) et
      **`DEPLOY_KNOWN_HOSTS`** (les empreintes des deux serveurs, celui de la démo et celui
      de la prod) ;
    - secret **`DEPLOY_SSH_KEY`** : une clé propre au dépôt, dont la partie publique est
      autorisée sur les serveurs par **Actions › Autoriser une clé** de suitecrm-core
-     (approbation de David).
+     (approbation de David) ;
+   - secrets **`OVH_APPLICATION_KEY`**, **`OVH_APPLICATION_SECRET`** et
+     **`OVH_CONSUMER_KEY`** : la clé qui écrit les adresses dans le DNS.
 
 ## Passer la démo en prod
 
-Quand le client signe : **Actions › Passer en prod › Run workflow**, le tag de la dernière
+Quand le client signe, le Suite Manager lance ce workflow. À la main :
+**Actions › Passer en prod › Run workflow**, le tag de la dernière
 release dans « Use workflow from », le nom de la démo (comme à sa création, ex. `Cyclo
 Simon`) et, pour confirmer, le nom de la prod (`<client>`). Deux approbations : le
 déploiement d'une prod neuve, puis le passage de la démo.
@@ -71,7 +81,8 @@ fois** : une prod déjà passée en prod est refusée, pour ne jamais écraser l
 client. Ensuite :
 
 1. régler le serveur d'envoi des e-mails du client (celui de la démo n'existe pas en
-   prod) dans l'environnement GitHub `production` : variables `SMTP_HOST`, `SMTP_PORT`
+   prod), depuis la fiche du client dans le Suite Manager, ou à la main dans l'environnement
+   GitHub `production` : variables `SMTP_HOST`, `SMTP_PORT`
    (587 par défaut), `SMTP_SECURITY` (`tls` par défaut, `ssl` ou `none`), `SMTP_USER`,
    `SMTP_FROM_ADDRESS`, `SMTP_FROM_NAME` et secret `SMTP_PASSWORD`, puis redéployer la
    prod (**Deploy**) : SuiteCRM les applique à chaque démarrage (image du core 0.33.0 ou
@@ -103,8 +114,7 @@ Réglages : l'environnement GitHub **`staging`** (`APP_SLUG` = `staging-<client>
 `DEPLOY_SSH_KEY` ouvre aussi ce serveur, et `DEPLOY_KNOWN_HOSTS` le connaît.
 
 **Adresses** : chaque déploiement fait pointer l'adresse de l'instance vers son serveur
-(API OVH, secrets `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` du
-dépôt) ; la suppression du staging retire les siennes.
+(API OVH, secrets `OVH_*` du dépôt) ; la suppression du staging retire les siennes.
 
 ## Changer de serveur
 
@@ -133,6 +143,11 @@ make db@seed         # données de démo, si besoin
 make app@update      # après un changement d'extension ou de version du core
 ```
 
+**Reproduire un problème du client avec ses vraies données** : `make app@install DATA=prod`
+lance « Copie pour le support » et installe la copie, chiffrée pour ce poste.
+`make app@uninstall` ensuite, dès que le problème est compris
+([Support d'un client](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/workflows.md#support-dun-client)).
+
 ## Mettre à jour
 
 | Quoi | Comment |
@@ -142,6 +157,10 @@ make app@update      # après un changement d'extension ou de version du core
 | ajouter une extension | `require` de `composer.json`, puis `make composer@update` |
 | le devkit | `composer.json` et les workflows ensemble, à la main |
 
-Chaque pull request fusionnée produit une release (release-please) et son image sur GHCR.
+Les commits `feat`, `fix` et `deps` fusionnés préparent une release (release-please) : fusionner
+sa pull request la publie, avec son image sur GHCR.
 La prod se déploie ensuite à la main : **Actions › Deploy › Run workflow**, le tag de la
 release dans « Use workflow from », l'environnement `production`, puis l'approbation.
+
+Chaque lundi, **Scan** cherche les failles connues dans l'image de la dernière release. Un échec
+envoie un e-mail : publier une nouvelle version, qui reconstruit l'image, puis la déployer.
